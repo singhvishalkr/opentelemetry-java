@@ -71,6 +71,13 @@ public final class ViewBuilder {
   /**
    * Sets a filter which retains attribute keys included in {@code keysToRetain}.
    *
+   * <p><b>Important:</b> Filtering attributes via a View only affects the aggregated metric stream.
+   * Attributes filtered out by this method may still appear on {@link
+   * io.opentelemetry.sdk.metrics.data.ExemplarData#getFilteredAttributes() Exemplars} if exemplars
+   * are enabled. If you need to drop attributes for data-redaction purposes, consider disabling
+   * exemplars entirely via {@link SdkMeterProviderBuilder#setExemplarFilter(ExemplarFilter)
+   * setExemplarFilter(ExemplarFilter.alwaysOff())}.
+   *
    * @since 1.30.0
    */
   public ViewBuilder setAttributeFilter(Set<String> keysToRetain) {
@@ -88,6 +95,13 @@ public final class ViewBuilder {
    * Sets a filter for attributes keys.
    *
    * <p>Only attribute keys that pass the supplied {@link Predicate} will be included in the output.
+   *
+   * <p><b>Important:</b> Filtering attributes via a View only affects the aggregated metric stream.
+   * Attributes filtered out by this method may still appear on {@link
+   * io.opentelemetry.sdk.metrics.data.ExemplarData#getFilteredAttributes() Exemplars} if exemplars
+   * are enabled. If you need to drop attributes for data-redaction purposes, consider disabling
+   * exemplars entirely via {@link SdkMeterProviderBuilder#setExemplarFilter(ExemplarFilter)
+   * setExemplarFilter(ExemplarFilter.alwaysOff())}.
    *
    * @param keyFilter filter for attribute keys to include.
    */
